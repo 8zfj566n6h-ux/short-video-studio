@@ -28,7 +28,12 @@
       ids.add(t.id);
       return ["audience","platform","hook","outline","cta","source","date","review","reason","refId",...extraFields].every(k=>t[k]===undefined||typeof t[k]==="string");
     }) && Object.keys(initialProfile).every(k=>d.profile[k]===undefined||typeof d.profile[k]==="string")
-      && (d.references===undefined || (Array.isArray(d.references) && d.references.every(r=>r && typeof r.id==="string" && typeof r.title==="string" && Object.values(r).every(v=>typeof v==="string")) && new Set(d.references.map(r=>r.id)).size===d.references.length));
+      && (d.references===undefined || (Array.isArray(d.references) && d.references.every(r=>r && typeof r.id==="string" && typeof r.title==="string" && Object.values(r).every(v=>typeof v==="string")) && new Set(d.references.map(r=>r.id)).size===d.references.length))
+      && (d.platformAccounts===undefined || (Array.isArray(d.platformAccounts) && d.platformAccounts.length<=3 &&
+        d.platformAccounts.every(a=>a && ["抖音","小红书","视频号"].includes(a.platform) &&
+          ["name","url","position","notes"].every(k=>a[k]===undefined||typeof a[k]==="string")) &&
+        new Set(d.platformAccounts.map(a=>a.platform)).size===d.platformAccounts.length))
+      && (d.activePlatform===undefined || ["","抖音","小红书","视频号"].includes(d.activePlatform));
   }
   const remote=window.StudioRemote;
   try {
@@ -113,7 +118,7 @@
   function openEditor(id,draft) {
     editable=id;
     pendingDraft=draft||{};
-    const t=data.topics.find(x=>x.id===id)||{pillar:"",status:"待筛选",platform:data.profile.platform||"",ratings:[3,3,2,3,3],...draft};
+    const t=data.topics.find(x=>x.id===id)||{pillar:"",status:"待筛选",platform:data.activePlatform||data.profile.platform||"",ratings:[3,3,2,3,3],...draft};
     form.reset();
     fields.forEach(k=>{form.elements[k].value=t[k]||"";});
     t.ratings.forEach((v,i)=>{form.elements["rating"+i].value=String(v);});
