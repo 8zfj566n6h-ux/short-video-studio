@@ -29,11 +29,12 @@
       return ["audience","platform","hook","outline","cta","source","date","review","reason","refId",...extraFields].every(k=>t[k]===undefined||typeof t[k]==="string");
     }) && Object.keys(initialProfile).every(k=>d.profile[k]===undefined||typeof d.profile[k]==="string")
       && (d.references===undefined || (Array.isArray(d.references) && d.references.every(r=>r && typeof r.id==="string" && typeof r.title==="string" && Object.values(r).every(v=>typeof v==="string")) && new Set(d.references.map(r=>r.id)).size===d.references.length))
-      && (d.platformAccounts===undefined || (Array.isArray(d.platformAccounts) && d.platformAccounts.length<=3 &&
+      && (d.platformAccounts===undefined || (Array.isArray(d.platformAccounts) && d.platformAccounts.length<=30 &&
         d.platformAccounts.every(a=>a && ["抖音","小红书","视频号"].includes(a.platform) &&
-          ["name","url","position","notes"].every(k=>a[k]===undefined||typeof a[k]==="string")) &&
-        new Set(d.platformAccounts.map(a=>a.platform)).size===d.platformAccounts.length))
-      && (d.activePlatform===undefined || ["","抖音","小红书","视频号"].includes(d.activePlatform));
+          ["id","name","url","position","notes","collection","collectedAt","query"].every(k=>a[k]===undefined||typeof a[k]==="string")) &&
+        new Set(d.platformAccounts.map(a=>a.id||"legacy-"+a.platform)).size===d.platformAccounts.length))
+      && (d.activePlatform===undefined || ["","抖音","小红书","视频号"].includes(d.activePlatform))
+      && (d.activeAccountId===undefined || typeof d.activeAccountId==="string");
   }
   const remote=window.StudioRemote;
   try {

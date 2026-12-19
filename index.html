@@ -37,15 +37,15 @@
     <section class="page-panel" data-page="account" hidden>
       <div class="section-head"><h1>账号档案</h1><button id="settings" class="primary">编辑账号设置</button></div>
       <div id="accountinfo" class="panel-box"></div>
-      <div class="section-head platform-account-head"><h2>平台账号</h2></div>
-      <p class="hint">分别保存三个平台的主页信息，切换当前运营账号。主页信息不会自动授权平台数据。</p>
+      <div class="section-head platform-account-head"><h2>平台账号</h2><button id="addplatform" class="primary">＋ 添加账号</button></div>
+      <p class="hint">添加抖音、小红书或视频号账号，可保存多个账号并切换。采集仅处理可访问的公开资料。</p>
       <div id="platformaccounts" class="platform-accounts"></div>
       <div class="actions backup-actions"><button data-backup="export">导出备份</button><button data-backup="csv">导出 CSV</button><button data-backup="import">导入备份</button></div>
     </section>
     <section class="page-panel" data-page="weekly">
       <div class="weekly-head">
         <div><h1>每周选题</h1><p>安排本周内容，按平台筛选并推进制作。</p></div>
-        <div class="platform-tools"><button id="quicksettings">账号设置</button><div id="weekplatforms" class="segmented" aria-label="平台筛选">
+        <div class="platform-tools"><button id="quicksettings">账号档案</button><button id="quickaddaccount">＋ 添加账号</button><div id="weekplatforms" class="segmented" aria-label="平台筛选">
           <button data-platform="" class="selected">全部</button><button data-platform="抖音">抖音</button><button data-platform="小红书">小红书</button><button data-platform="视频号">视频号</button>
         </div></div>
       </div>
@@ -118,11 +118,23 @@
   </form></dialog>
   <dialog id="platformdialog"><form id="platformform">
     <div class="dialog-head"><h2 id="platformhead">编辑平台账号</h2><button type="button" data-close="platformdialog">关闭</button></div>
+    <label>平台<select name="platform" required><option>抖音</option><option>小红书</option><option>视频号</option></select></label>
     <label>账号名称<input name="name" maxlength="100" placeholder="填写你的账号昵称"></label>
-    <label>主页链接<input name="url" type="url" placeholder="https://"></label>
+    <label>主页链接<input name="url" type="text" inputmode="url" placeholder="粘贴主页链接或包含链接的分享文字"></label>
     <label>账号定位<textarea name="position" rows="2" placeholder="领域、目标人群或内容风格"></textarea></label>
     <label>运营备注<textarea name="notes" rows="2" placeholder="记录运营计划或待办"></textarea></label>
-    <button class="primary" type="submit">保存账号档案</button>
+    <div class="actions"><button class="primary" type="submit">保存账号档案</button><button type="button" id="removeplatform" class="danger">删除账号</button></div>
+  </form></dialog>
+  <dialog id="collectdialog"><form id="collectform">
+    <div class="dialog-head"><h2>DeepSeek 采集公开资料</h2><button type="button" data-close="collectdialog">关闭</button></div>
+    <p id="collectaccount" class="hint"></p>
+    <label>想获取的数据<textarea id="collectquery" required rows="3" placeholder="例如：账号简介、公开作品标题、页面可见的点赞数"></textarea></label>
+    <label>补充公开资料（可选）<textarea id="collecttext" rows="4" placeholder="页面需要登录时，可粘贴你有权使用的公开资料"></textarea></label>
+    <p class="hint">服务端读取公开网页后，将可读内容发送至 DeepSeek 整理，可能产生 API 费用。需要登录或动态加载的内容可能无法获取。</p>
+    <p id="collectmode" class="hint" role="status"></p>
+    <button id="collectsubmit" class="primary" type="submit">采集并整理</button>
+    <label>整理结果<textarea id="collectresult" rows="7" placeholder="结果可编辑，缺失项会标记待补充"></textarea></label>
+    <button id="collectsave" type="button">保存到账号档案</button>
   </form></dialog>
   <dialog id="refeditor"><form id="refform">
     <div class="dialog-head"><h2 id="refhead">收集对标</h2><button type="button" data-close="refeditor">关闭</button></div>

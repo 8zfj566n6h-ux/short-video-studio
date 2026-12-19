@@ -3,8 +3,11 @@
   const studio=window.TopicStudio,$=id=>document.getElementById(id);
   const pages=["overview","account","weekly","benchmark","library","scripts","review"];
   let view="weekly",offset=0,pickDay="",allWeeks=false;
-  let activePlatform=studio.getData().activePlatform||"",platform=activePlatform,editingPlatform="";
+  let activePlatform=studio.getData().activePlatform||"",platform=activePlatform,editingId="",collectId="";
   const platforms=["抖音","小红书","视频号"];
+  const accountId=a=>a.id||"legacy-"+a.platform;
+  const accounts=()=>studio.getData().platformAccounts||[];
+  const findAccount=id=>accounts().find(a=>accountId(a)===id);
   const node=(tag,cls,txt)=>{
     const n=document.createElement(tag);
     if(cls)n.className=cls;
@@ -127,10 +130,10 @@
     });
     $("accountinfo").replaceChildren(dl);
     const data=studio.getData(),host=$("platformaccounts");
-    host.replaceChildren(...platforms.map(p=>{
-      const account=(data.platformAccounts||[]).find(a=>a.platform===p)||{};
+    const cards=accounts().map(account=>{
+      const p=account.platform,id=accountId(account);
       const card=node("article","card platform-account");
-      card.append(node("span","tag",data.activePlatform===p?"当前运营":"平台档案"),
+      card.append(node("span","tag",data.activeAccountId===id?"当前运营":p),
         node("h3","",p+" · "+(account.name||"名称待填写")),
         node("p","",account.position||"账号定位待补充"));
       let url;
@@ -141,31 +144,105 @@
       if(account.notes)card.append(node("p","",account.notes));
       const actions=node("div","actions");
       const edit=node("button","","编辑档案");
-      edit.addEventListener("click",()=>openPlatform(p));
-      const select=node("button","",data.activePlatform===p?"当前账号":"设为当前");
-      select.disabled=data.activePlatform===p;
-      select.addEventListener("click",()=>{data.activePlatform=p;studio.save();studio.notice("已切换至"+p);});
-      actions.append(edit,select);card.append(actions);return card;
-    }));
+      edit.addEventListener("click",()=>openPlatform(id));
+      const select=node("button","",data.activeAccountId===id?"当前账号":"设为当前");
+      select.disabled=data.activeAccountId===id;
+      select.addEventListener("click",()=>{data.activeAccountId=id;data.activePlatform=p;studio.save();studio.notice("已切换至"+p);});
+      const collect=node("button","","采集公开资料");
+      collect.addEventListener("click",()=>openCollect(id));
+      actions.append(edit,select,collect);card.append(actions);
+      if(account.collection)card.append(node("p","hook",account.collection));
+      return card;
+    });
+    platforms.filter(p=>!accounts().some(a=>a.platform===p)).forEach(p=>{
+      const card=node("article","card platform-account");
+      card.append(node("h3","",p),node("p","","尚未添加账号"));
+      const b=node("button","","＋ 添加"+p+"账号");
+      b.addEventListener("click",()=>openPlatform("",p));card.append(b);cards.push(card);
+    });
+    host.replaceChildren(...cards);
   }
-  function openPlatform(p){
-    editingPlatform=p;
-    const f=$("platformform"),a=(studio.getData().platformAccounts||[]).find(x=>x.platform===p)||{};
+  function openPlatform(id="",p="抖音"){
+    editingId=id;
+    const f=$("platformform"),a=findAccount(id)||{};
     f.reset();
+    f.elements.platform.value=a.platform||p;
     ["name","url","position","notes"].forEach(k=>{f.elements[k].value=a[k]||"";});
-    $("platformhead").textContent="编辑"+p+"账号";
+    $("platformhead").textContent=id?"编辑平台账号":"添加平台账号";
+    $("removeplatform").hidden=!id;
     $("platformdialog").showModal();
   }
+  $("addplatform").addEventListener("click",()=>openPlatform());
   $("platformform").addEventListener("submit",e=>{
     e.preventDefault();
-    const f=e.currentTarget.elements,data=studio.getData(),a={platform:editingPlatform};
+    const f=e.currentTarget.elements,data=studio.getData(),old=findAccount(editingId)||{};
+    if(!editingId&&accounts().length>=30){studio.notice("最多保存 30 个账号");return;}
+    const a={...old,id:editingId||("account-"+Date.now()+"-"+Math.random().toString(36).slice(2,9)),platform:f.platform.value};
     ["name","url","position","notes"].forEach(k=>{a[k]=f[k].value.trim();});
+    if(a.url){
+      const link=a.url.match(/https:\/\/[^\s，。；！]+/i);
+      if(link)a.url=link[0].replace(/[)）】>]+$/,"");
+    }
+    if(!a.name&&!a.url){studio.notice("请填写账号名称或主页链接。");return;}
     if(a.url){
       try{const u=new URL(a.url);if(u.protocol!=="https:"||u.username||u.password)throw new Error();}
       catch(e){studio.notice("请填写有效的 HTTPS 主页链接。");return;}
     }
-    data.platformAccounts=[...(data.platformAccounts||[]).filter(x=>x.platform!==editingPlatform),a];
+    data.platformAccounts=[...accounts().filter(x=>accountId(x)!==editingId),a];
+    if(data.activeAccountId===editingId)data.activePlatform=a.platform;
     $("platformdialog").close();studio.save();studio.notice("账号档案已保存");
+  });
+  $("removeplatform").addEventListener("click",()=>{
+    if(!editingId||!confirm("删除这个账号及其采集记录？"))return;
+    const data=studio.getData();data.platformAccounts=accounts().filter(a=>accountId(a)!==editingId);
+    if(data.activeAccountId===editingId){data.activeAccountId="";data.activePlatform="";}
+    $("platformdialog").close();studio.save();studio.notice("账号已删除");
+  });
+  let collectToken="",collectBusy=false;
+  async function openCollect(id){
+    const a=findAccount(id);if(!a)return;
+    collectId=id;collectToken="";$("collectform").reset();
+    $("collectaccount").textContent=a.platform+" · "+(a.name||a.url);
+    $("collectquery").value=a.query||"";
+    $("collectresult").value=a.collection||"";
+    $("collectsubmit").disabled=true;
+    $("collectmode").textContent="正在检查 DeepSeek 服务…";
+    $("collectdialog").showModal();
+    if(window.STUDIO_STATIC_SITE||location.protocol==="file:"){
+      $("collectmode").textContent="当前是静态网页，无法调用 DeepSeek 或读取网页。请使用已配置模型的本地或托管工作台。";return;
+    }
+    try{
+      const r=await fetch("/api/status",{cache:"no-store"}),s=await r.json();
+      if(collectId!==id)return;
+      if(!r.ok||!s.providers?.deepseek?.configured||!s.token)throw new Error();
+      collectToken=s.token;$("collectsubmit").disabled=false;
+      $("collectmode").textContent="DeepSeek 已配置。填写采集目标后开始。";
+    }catch(e){
+      if(collectId===id)$("collectmode").textContent="DeepSeek 未配置或服务不可用，请先在模型配置中设置。";
+    }
+  }
+  $("collectform").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const a=findAccount(collectId),id=collectId,query=$("collectquery").value.trim(),text=$("collecttext").value.trim();
+    if(!a||!collectToken||collectBusy||!query)return;
+    if(!a.url&&!text){$("collectmode").textContent="请先填写账号主页链接，或补充公开资料。";return;}
+    collectBusy=true;$("collectsubmit").disabled=true;$("collectmode").textContent="正在读取公开资料并交给 DeepSeek 整理…";
+    try{
+      const r=await fetch("/api/account-collect",{method:"POST",headers:{"content-type":"application/json","x-studio-token":collectToken},
+        body:JSON.stringify({platform:a.platform,url:a.url||"",query,text})});
+      const result=await r.json();if(!r.ok)throw new Error(result.error||"采集失败");
+      if(collectId===id){
+        $("collectresult").value=result.result;
+        $("collectmode").textContent=result.warning||"整理完成，请核对来源后保存。";
+      }
+    }catch(err){if(collectId===id)$("collectmode").textContent=err.message||"采集失败，请检查服务。";}
+    finally{collectBusy=false;$("collectsubmit").disabled=!collectToken;}
+  });
+  $("collectsave").addEventListener("click",()=>{
+    const a=findAccount(collectId);if(!a)return;
+    const result=$("collectresult").value.trim();if(!result){studio.notice("暂无整理结果。");return;}
+    a.collection=result;a.query=$("collectquery").value.trim();a.collectedAt=new Date().toISOString();
+    $("collectdialog").close();studio.save();studio.notice("采集结果已保存");
   });
   function syncActive(){
     const next=studio.getData().activePlatform||"";
@@ -190,7 +267,9 @@
   $("picktopic").addEventListener("click",()=>openPicker());
   $("weeksearch").addEventListener("input",renderWeek);
   $("weekstatus").addEventListener("change",renderWeek);
-  $("quicksettings").addEventListener("click",()=>$("settings").click());
+  $("quicksettings").textContent="账号管理 / 添加";
+  $("quicksettings").addEventListener("click",()=>switchView("account"));
+  $("quickaddaccount").addEventListener("click",()=>{switchView("account");openPlatform("",platform||"抖音");});
   document.querySelectorAll("[data-platform]").forEach(b=>b.addEventListener("click",()=>{
     platform=b.dataset.platform;
     document.querySelectorAll("[data-platform]").forEach(x=>x.classList.toggle("selected",x===b));
