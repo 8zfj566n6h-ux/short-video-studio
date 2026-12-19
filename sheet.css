@@ -1,0 +1,33 @@
+.sheet-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0 9px}
+#sheetcount{margin-left:auto;color:var(--muted);font-size:12px}
+.model-banner{background:#eee7db;border:1px solid #e1d6c6;border-radius:8px;padding:9px 12px;color:#665746;font-size:12px;margin-bottom:10px}
+.sheet-scroll{overflow:auto;max-height:65vh;min-height:190px;border:1px solid #d1cbc1;border-radius:9px;background:#fff}
+.refsheet{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;color:#39352e}
+.refsheet th,.refsheet td{border-right:1px solid #ded9d1;border-bottom:1px solid #ded9d1}
+.refsheet thead th{position:sticky;top:0;z-index:2;background:#e9e4da;text-align:left;padding:9px 10px;min-width:170px;white-space:nowrap;font-weight:650}
+.refsheet thead th:first-child,.refsheet .row-index{min-width:50px;width:50px;max-width:50px;position:sticky;left:0;z-index:3;background:#f1ede6;text-align:center;padding:4px}
+.refsheet thead th:first-child{z-index:5;background:#e2dbcf}
+.refsheet thead th:nth-child(2){min-width:240px}
+.refsheet td{padding:0;vertical-align:top;background:#fbfaf8}
+.refsheet td.title-cell,.refsheet thead th:nth-child(2){position:sticky;left:50px;z-index:2;background:#f6f3ed;box-shadow:2px 0 3px #302b2510}
+.refsheet thead th:nth-child(2){top:0;z-index:4;background:#e9e4da}
+.refsheet textarea{display:block;resize:none;width:190px;min-width:190px;height:66px;overflow:auto;border:0;border-radius:0;padding:8px;background:transparent;font:inherit;line-height:1.45}
+.refsheet .title-cell textarea{width:240px;min-width:240px;font-weight:600}
+.refsheet textarea:focus{position:relative;z-index:1;background:#fff;outline:2px solid #86775f;outline-offset:-2px}
+.refsheet .selected-row td,.refsheet .selected-row .row-index{background:#f2e9d9}
+.row-select{display:flex;align-items:center;justify-content:center;gap:2px;flex-direction:row;font-size:11px;color:var(--muted);font-weight:500}
+.row-select input,.checkline input{width:auto;min-width:auto;margin:0}
+.sheet-empty{padding:26px!important;color:var(--muted);text-align:left}
+#modeldialog{width:min(700px,94vw)}
+#modeldialog>label,#configdialog>p{margin-top:11px}
+#modeldialog .dialog-head,#configdialog .dialog-head{margin-bottom:8px}
+#modeldialog .checkline{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+#modeldialog .actions{margin:10px 0}
+.framepreview{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.framepreview figure{margin:0;text-align:center;color:var(--muted);font-size:11px}
+.framepreview img{width:82px;height:64px;object-fit:contain;background:#302d29;border-radius:5px}
+#applyresult{margin-top:10px}
+#configstatus{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.config-badge{padding:5px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--muted)}
+#configdialog .checkline{flex-direction:row;align-items:center;gap:8px}
+#consolelink a{color:var(--accent);text-decoration:underline}

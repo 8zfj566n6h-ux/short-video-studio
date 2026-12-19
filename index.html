@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的短视频选题库</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="sheet.css">
+  <link rel="stylesheet" href="hosted.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">选</span><div><strong>新媒体工作台</strong><small>我的创作空间</small></div></div>
+    <nav id="navigation" aria-label="工作台导航">
+      <div class="nav-label">工作台</div>
+      <button data-view="overview">◫　总览</button>
+      <button data-view="account">◎　账号档案</button>
+      <div class="nav-label">内容运营</div>
+      <button data-view="weekly" class="active">▦　每周选题</button>
+      <button data-view="benchmark">◇　对标拆解</button>
+      <button data-view="library">▤　选题库</button>
+      <button data-view="scripts">✎　脚本制作</button>
+      <button data-view="review">↗　数据复盘</button>
+    </nav>
+    <div class="side-foot"><div class="side-backups"><button data-backup="export">备份数据</button><button data-backup="import">恢复备份</button></div><span>本地工作区</span></div>
+  </aside>
+  <main>
+    <section class="hero" data-page="overview"><div class="eyebrow">CONTENT WORKSPACE</div><h1>我的短视频选题库</h1><p id="position"></p><div class="actions"><button class="primary" id="add">＋ 新建选题</button><button id="export">导出备份</button><button id="csv">导出 CSV</button><button id="import">导入备份</button><input id="file" type="file" accept=".json,application/json" hidden></div></section>
+    <section class="stats" id="stats" aria-label="选题概览" data-page="overview"></section>
+    <section class="page-panel" data-page="account" hidden>
+      <div class="section-head"><h1>账号档案</h1><button id="settings" class="primary">编辑账号设置</button></div>
+      <div id="accountinfo" class="panel-box"></div>
+      <div class="actions backup-actions"><button data-backup="export">导出备份</button><button data-backup="csv">导出 CSV</button><button data-backup="import">导入备份</button></div>
+    </section>
+    <section class="page-panel" data-page="weekly">
+      <div class="weekly-head">
+        <div><h1>每周选题</h1><p>安排本周内容，按平台筛选并推进制作。</p></div>
+        <div class="platform-tools"><button id="quicksettings">账号设置</button><div id="weekplatforms" class="segmented" aria-label="平台筛选">
+          <button data-platform="" class="selected">全部</button><button data-platform="抖音">抖音</button><button data-platform="小红书">小红书</button><button data-platform="视频号">视频号</button>
+        </div></div>
+      </div>
+      <div class="week-actions"><span id="todaylabel"></span><button id="weekadd" class="primary">＋ 新建选题</button></div>
+      <div class="week-filters">
+        <input id="weeksearch" type="search" placeholder="搜索标题、人群、关键词">
+        <select id="weekstatus" aria-label="选题状态" hidden><option value="">全部状态</option><option>待筛选</option><option>已入选</option><option>制作中</option><option>待发布</option><option>已发布</option><option>暂缓</option></select>
+        <div id="statuspills" class="pills" aria-label="状态筛选"></div>
+      </div>
+      <div class="week-toolbar"><strong id="weeklabel"></strong><div class="actions"><button id="prevweek">上周</button><button id="thisweek">本周</button><button id="nextweek">下周</button><button id="allweeks">全部排期</button><button id="picktopic">从库选题</button></div></div>
+      <div id="weekgrid" class="weekgrid"></div>
+      <p id="otherweeks" class="week-note" hidden></p>
+      <div class="section-head week-sub"><h2 id="weekheading">本周计划</h2><span id="weekcount"></span></div>
+      <div id="weeklist" class="plan-list"></div>
+      <section class="tips"><h2>选题制作提示</h2><div class="tip-grid">
+        <div><strong>先选对标</strong><p>优先找同领域、同受众的近期内容，记录来源。</p></div>
+        <div><strong>开头给出看点</strong><p>用首帧和首句说明观众能得到什么。</p></div>
+        <div><strong>一条讲清一个问题</strong><p>用自己的操作和经历支撑表达。</p></div>
+        <div><strong>发布后复盘</strong><p>记录相同观察窗口的数据，调整下一条。</p></div>
+      </div></section>
+    </section>
+    <section class="bench" id="benchmark" data-page="benchmark" hidden>
+      <div class="section-head"><div><div class="eyebrow">ANALYSIS SHEET</div><h1>视频拆解表</h1></div><button id="modelsettings">模型配置</button></div>
+      <p class="hint">像表格一样编辑单元格，横向滚动查看八层拆解。选中一行后可调用模型。</p>
+      <div class="sheet-tools"><button id="sheetadd" class="primary">＋ 新增行</button><button id="linkadd" class="primary">链接自动拆解</button><button id="addref">详细录入</button><button id="sheetai" class="primary">AI 拆解选中行</button><button id="sheetedit">详情编辑</button><button id="sheetexport">导出 CSV</button><span id="sheetcount"></span></div>
+      <div id="modelbanner" class="model-banner"></div>
+      <div class="sheet-scroll"><table id="refsheet" class="refsheet"><thead></thead><tbody></tbody></table></div>
+      <div id="refcards" hidden></div>
+      <p class="hint">点击单元格修改，离开单元格后保存。详情中可指定主备对标、生成原创选题。</p>
+    </section>
+    <section class="workspace" data-page="library" hidden>
+      <div class="section-head"><div><div class="eyebrow">TOPIC LIBRARY</div><h2>选题列表</h2></div><button id="libraryadd" class="primary">＋ 新建选题</button><span id="count"></span></div>
+      <div class="filters"><input id="search" type="search" placeholder="搜索标题、痛点、标签"><select id="pillar" aria-label="内容栏目"></select><select id="status" aria-label="选题状态"></select><select id="sort" aria-label="排序"><option value="score">评分从高到低</option><option value="date">排期从早到晚</option><option value="new">最近添加</option></select></div>
+      <div id="cards" class="plan-list"></div>
+    </section>
+    <section class="page-panel" data-page="scripts" hidden><div class="section-head"><div><div class="eyebrow">SCRIPT DESK</div><h1>脚本制作</h1></div></div><p class="hint">选择选题，填写结构、真实素材、画面与审核记录。</p><div id="scriptlist" class="cards"></div></section>
+    <section class="page-panel" data-page="review" hidden><div class="section-head"><div><div class="eyebrow">PERFORMANCE</div><h1>数据复盘</h1></div></div><p class="hint">记录观察窗口和实际数据，比较同平台、同口径的内容。</p><div id="reviewlist" class="cards"></div></section>
+    <p class="foot">数据保存在当前浏览器 · 示例选题需要结合实际账号验证 · 定期导出备份</p>
+  </main>
+  <dialog id="editor"><form id="editform"><div class="dialog-head"><h2 id="edithead">新建选题</h2><button type="button" data-close="editor">关闭</button></div>
+    <label>选题标题<input name="title" required maxlength="120"></label>
+    <div class="grid"><label>内容栏目<input name="pillar" required list="pillars"></label><label>状态<select name="status"></select></label></div><datalist id="pillars"></datalist>
+    <div class="grid"><label>目标人群 / 痛点<input name="audience"></label><label>平台<input name="platform" placeholder="抖音 / 小红书"></label></div>
+    <label>开头钩子<textarea name="hook" rows="2"></textarea></label>
+    <label>镜头与内容结构<textarea name="outline" rows="4"></textarea></label>
+    <label>行动引导<input name="cta"></label>
+    <label>筛选理由<textarea name="reason" rows="2"></textarea></label>
+    <details><summary>原创结构与制作准备</summary>
+      <label>结构模板<select name="structure"><option value="">未选择</option><option>问题解决型</option><option>经验分享型</option><option>案例解析型</option><option>认知提升型</option></select></label>
+      <label>自己的素材与经历<textarea name="material" rows="3" placeholder="记录真实经历、操作、授权素材及待补充内容"></textarea></label>
+      <label>传播审核<textarea name="spreadCheck" rows="2" placeholder="为什么停留、相信、行动？哪些仍是假设？"></textarea></label>
+      <label>事实审核<textarea name="factCheck" rows="2" placeholder="核实人物、数据、经历、承诺和素材授权"></textarea></label>
+      <label>拍摄清单<textarea name="shoot" rows="2" placeholder="特写、过程、结果、字幕、场景"></textarea></label>
+      <div class="actions"><button type="button" id="scriptoutline">生成分段提纲</button><button type="button" id="scriptdownload">导出当前脚本</button></div>
+    </details>
+    <div class="grid"><label>来源及核实记录<input name="source"></label><label>计划发布日期<input name="date" type="date"></label></div>
+    <fieldset><legend>评分（1–5 分）</legend><div class="score-grid" id="ratings"></div><p class="hint">需求证据不足时请选 1 或 2 分。评分用于辅助排序。</p></fieldset>
+    <details><summary>发布验证与复盘</summary>
+      <div class="grid"><label>观察窗口<input name="window" placeholder="如发布后 48 小时"></label><label>播放量<input name="views" type="number" min="0" step="1"></label></div>
+      <div class="grid"><label>2 秒留存率（%）<input name="retention2" type="number" min="0" max="100" step="any"></label><label>5 秒留存率（%）<input name="retention5" type="number" min="0" max="100" step="any"></label></div>
+      <div class="grid"><label>平均观看时长（秒）<input name="watch" type="number" min="0" step="any"></label><label>完播率（%）<input name="completion" type="number" min="0" max="100" step="any"></label></div>
+      <label>点赞 / 收藏 / 评论 / 转发 / 转化<input name="engagement" placeholder="分别记录实际数量"></label>
+      <label>发布后复盘<textarea name="review" rows="2" placeholder="结构、亮点、数据与问题"></textarea></label>
+      <label>下一轮调整<textarea name="nextAction" rows="2" placeholder="保留什么，下一条只改什么？"></textarea></label>
+    </details>
+    <div class="actions"><button class="primary" type="submit">保存选题</button><button type="button" id="remove" class="danger">删除选题</button></div>
+  </form></dialog>
+  <dialog id="profile"><form id="profileform"><div class="dialog-head"><h2>账号设置</h2><button type="button" data-close="profile">关闭</button></div>
+    <label>账号领域<input name="niche" required></label><label>目标人群<input name="audience" required></label><label>主要平台<input name="platform"></label><label>运营目标<input name="goal"></label><label>资源与风格<textarea name="resources" rows="3"></textarea></label><button class="primary" type="submit">保存设置</button>
+  </form></dialog>
+  <dialog id="refeditor"><form id="refform">
+    <div class="dialog-head"><h2 id="refhead">收集对标</h2><button type="button" data-close="refeditor">关闭</button></div>
+    <p class="hint">记录公开可见或自己有权使用的信息。无法获取的数据留空。</p>
+    <div id="reffields"></div>
+    <div class="actions"><button class="primary" type="submit">保存对标</button><button type="button" id="removeref" class="danger">删除对标</button></div>
+  </form></dialog>
+  <dialog id="transfer"><form id="transferform">
+    <div class="dialog-head"><h2>生成原创选题草稿</h2><button type="button" data-close="transfer">关闭</button></div>
+    <p class="hint" id="transferhint"></p>
+    <label>自己的选题<input name="title" required maxlength="120"></label>
+    <label>结构模板<select name="structure" required><option>问题解决型</option><option>经验分享型</option><option>案例解析型</option><option>认知提升型</option></select></label>
+    <label>自己的真实素材<textarea name="material" required rows="3" placeholder="写出自己的操作、经历或可核实案例"></textarea></label>
+    <label>待核实事实与授权<textarea name="factCheck" rows="2" placeholder="列出出处、数字、人物和素材授权的核实事项"></textarea></label>
+    <button class="primary" type="submit">创建草稿并编辑</button>
+  </form></dialog>
+  <dialog id="picker"><div class="dialog-head"><h2>从选题库排期</h2><button type="button" data-close="picker">关闭</button></div><label>计划日期<input id="pickdate" type="date"></label><div id="picklist"></div></dialog>
+  <dialog id="modeldialog"><div class="dialog-head"><h2>AI 视频拆解</h2><button data-close="modeldialog">关闭</button></div>
+    <p id="aimeta" class="hint"></p>
+    <label>使用模型<select id="provider"></select></label><p id="providerinfo" class="hint"></p>
+    <label>视频链接<input id="videourl" type="url" placeholder="粘贴公开视频链接"></label>
+    <p class="hint">自动读取公开视频，在本机转写并抽取画面，再将素材交给所选模型。模型调用可能产生费用。支持抖音、小红书、哔哩哔哩和 YouTube，部分链接可能受平台限制。</p>
+    <label class="checkline"><input type="checkbox" id="overwrite">覆盖已有拆解字段</label>
+    <button id="linkbtn" class="primary">自动拆解并写入表格</button>
+    <p id="linkstatus" class="hint" role="status" aria-live="polite"></p>
+    <details id="manualdetails"><summary>手动提供视频或字幕</summary>
+    <label>视频文件（可选，本地读取）<input id="videofile" type="file" accept="video/*"></label>
+    <div class="actions"><button id="framesbtn">本地抽取 6 帧</button><button id="transcribebtn">用 GPT 转写音频</button></div>
+    <div id="framepreview" class="framepreview"></div>
+    <label class="checkline"><input type="checkbox" id="sendframes">随请求发送已抽取画面</label>
+    <label>口播字幕 / 逐字稿<textarea id="transcript" rows="5" placeholder="粘贴字幕，或导入 TXT / SRT"></textarea></label>
+    <label>导入字幕<input type="file" id="subtitlefile" accept=".txt,.srt,.vtt,text/plain"></label>
+    <label>补充观察数据<textarea id="ainotes" rows="2" placeholder="可见点赞、收藏、发布时间、画面描述等"></textarea></label>
+    <p class="hint">调用会将字幕和勾选的画面发送至所选服务，可能产生 API 费用。转写会单独发送音视频到 OpenAI。</p>
+    <div class="actions"><button id="analyzebtn" class="primary">发送并拆解</button><button id="copyprompt">复制交接提示词</button></div>
+    <details id="handoffdetails" hidden><summary>交接提示词</summary><textarea id="handofftext" rows="5" readonly></textarea></details>
+    <label>模型结果 / 手动粘贴 JSON<textarea id="airesult" rows="7" placeholder="先预览模型结果，确认后写入表格"></textarea></label>
+    <button id="applyresult" class="primary">确认写入选中行</button>
+    </details>
+  </dialog>
+  <dialog id="configdialog"><div class="dialog-head"><h2>模型连接设置</h2><button data-close="configdialog">关闭</button></div>
+    <div id="configstatus"></div>
+    <p id="configmode" class="hint"></p>
+    <form id="configform">
+      <label>服务<select id="configprovider"><option value="doubao">豆包 / 火山方舟</option><option value="deepseek">DeepSeek</option><option value="openai">GPT / OpenAI</option><option value="claude">Claude / Anthropic</option><option value="workbuddy">WorkBuddy</option></select></label>
+      <p id="consolelink" class="hint"></p>
+      <label>API 密钥<input id="configkey" type="password" autocomplete="new-password" placeholder="填写密钥；留空保留已有密钥"></label>
+      <label id="baselabel" hidden>兼容接口基址<input id="configbase" type="url" placeholder="https://你的服务地址/v1"></label>
+      <label>模型 ID / 接入点 ID<input id="configmodel" list="modelids" autocomplete="off" placeholder="填写控制台中的模型 ID"><datalist id="modelids"></datalist></label>
+      <label class="checkline"><input type="checkbox" id="configvision">所选模型支持图片输入</label>
+      <div class="actions"><button type="submit" class="primary" id="saveconfig">保存到本机</button><button type="button" id="listmodels">查询模型列表</button></div>
+      <p id="configmessage" role="status" class="hint"></p>
+    </form>
+    <p class="hint">密钥由本地服务保存到项目 .env。查询列表需先保存密钥，会向对应服务发送密钥。WorkBuddy 如无兼容 API，可在拆解窗口复制提示词并手动粘贴结果。</p>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script src="site-mode.js"></script><script src="bootstrap.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* 紧凑工作台：导航、周排期与列表 */
+:root{--ink:#302e2b;--muted:#77716a;--line:#ded9d1;--paper:#f2f0ec;--green:#36332e;--dark:#292622;--white:#fff;--lime:#e8ded0}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;line-height:1.5;background:var(--paper);color:var(--ink)}
+button,input,select,textarea{font-size:14px}
+button{background:#faf9f7;border-color:var(--line);border-radius:8px;padding:7px 12px}
+button:hover{color:var(--ink);border-color:#9b9185;background:#eeeae4}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8b7860;outline-offset:2px}
+.primary,.hero .primary{background:#302d29;border-color:#302d29;color:#fff;font-weight:600}
+.primary:hover,.hero .primary:hover{background:#49443d;color:white}
+.sidebar{width:220px;background:#292622;padding:18px 12px;color:#eee9e2}
+.sidebar .brand{gap:9px;padding:0 4px 18px;border-color:#48423b}
+.sidebar .logo{width:36px;height:36px;font-size:20px;border-radius:9px;background:#474137;color:#eee4d4}
+.sidebar .brand strong{font-size:17px;line-height:1.35}
+.sidebar .brand small{font-size:11px;letter-spacing:0}
+.sidebar nav{gap:3px}
+.nav-label{padding:18px 8px 5px;font-size:11px;letter-spacing:0}
+.sidebar nav button{padding:9px 10px;border-radius:7px;font-size:14px;line-height:1.5}
+.sidebar nav button.active{background:#48423a}
+.side-foot{font-size:11px}
+.side-backups{display:flex;gap:5px;margin-bottom:7px}
+.side-backups button{background:transparent;color:#c9c0b3;border-color:#514a40;padding:4px 7px;font-size:11px}
+main{margin-left:220px;max-width:none;padding:20px 26px 30px}
+h1,.page-panel .section-head h1{font-size:24px;line-height:1.3;margin:0;font-weight:700}
+h2{font-size:18px;line-height:1.4}
+.eyebrow{font-size:10px;letter-spacing:1.2px;color:var(--muted)}
+.section-head{margin-bottom:10px}
+.weekly-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.weekly-head p{font-size:13px;color:var(--muted);margin-top:4px}
+.platform-tools,.week-actions,.week-filters,.segmented,.pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.platform-tools{gap:6px}
+.platform-tools button{font-size:12px;padding:5px 9px}
+.platform-tools #quicksettings{border:0;background:transparent;color:var(--muted)}
+.segmented,.pills{gap:3px}
+.segmented{padding:3px;background:#e8e4de;border-radius:9px}
+.segmented button,.pills button{border:0;background:transparent;border-radius:7px;color:var(--muted)}
+.segmented button.selected,.pills button.selected{background:#302d29;color:#fff}
+.week-actions{margin:12px 0}
+.week-actions span{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;background:#faf9f7;padding:5px 10px}
+.week-actions button{font-size:13px}
+.week-filters{margin:14px 0 10px}
+.week-filters input{flex:1 1 220px;max-width:330px;padding:7px 10px}
+.pills button{padding:5px 10px;font-size:12px}
+.week-toolbar{margin:10px 0;background:#f3e9db;border-color:#e5d8c7;padding:9px 12px;border-radius:10px}
+.week-toolbar strong{font-size:13px}
+.week-toolbar .actions{gap:5px}
+.week-toolbar button{font-size:12px;padding:4px 9px;border-radius:6px}
+.week-toolbar #thisweek{background:#302d29;color:white;border-color:#302d29}
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(82px,1fr));gap:7px;overflow-x:auto;padding:10px;border-radius:10px;background:#fbfaf8}
+.week-note{background:#f1ede4;border:1px solid var(--line);border-radius:9px;margin:10px 0;padding:8px 11px;color:var(--muted);font-size:12px}
+.week-note button{border:0;background:transparent;padding:2px 5px;color:var(--ink);font-size:12px;font-weight:600}
+.day{min-height:88px;padding:8px;gap:3px;background:#faf9f7;border-radius:7px}
+.day.today{padding:7px;border-color:#756a5b;background:#f5f0e8}
+.day strong{font-size:12px}.day small{font-size:11px}
+.day .day-actions{gap:3px}
+.day button{padding:2px 4px;font-size:11px;border:0;background:transparent;color:#665b4d}
+.day .day-topic{background:#e9e1d5;color:var(--ink);padding:4px}
+.week-sub{padding:0;margin:12px 0 7px;background:transparent;border:0}
+.week-sub h2{font-size:14px}
+#weekcount,#count{font-size:12px;color:var(--muted)}
+.plan-list{display:flex;flex-direction:column;gap:7px}
+.plan-list .empty{padding:24px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfaf8;font-size:13px}
+.topic-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfaf8}
+.row-body{flex:1;min-width:0}
+.row-body h3{font-size:15px;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.row-body p{color:var(--muted);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.row-body .row-hook{color:#62574a}
+.row-score{font-size:13px;font-weight:650;color:#6c5d49;white-space:nowrap}
+.tag{background:#eee9e1;color:#655849;font-size:11px;padding:3px 8px;white-space:nowrap}
+.topic-row button{font-size:12px;white-space:nowrap;padding:5px 9px}
+.tips{margin-top:17px}
+.tips h2{font-size:15px;border-left:3px solid #5b5145;padding-left:8px;margin-bottom:8px}
+.tip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tip-grid>div{border:1px solid var(--line);background:#fbfaf8;border-radius:9px;padding:9px 12px}
+.tip-grid strong{font-size:13px}.tip-grid p{font-size:12px;color:var(--muted);margin-top:2px}
+.cards{gap:9px}.card{padding:12px;border-radius:10px;gap:7px;background:#fbfaf8}
+.card h3{font-size:15px}.card p{font-size:13px}
+.panel-box,.week-toolbar,.weekgrid,.week-sub{border-radius:10px}
+.filters{gap:7px}.filters input,select,textarea,input{border-color:var(--line);background:#fbfaf8}
+.foot{text-align:left;font-size:11px;color:#817b72;margin-top:16px}
+dialog{background:#f8f6f2;border-radius:12px}
+dialog::backdrop{background:#302b2580}
+@media(max-width:1050px){main{padding:16px}.weekgrid{grid-template-columns:repeat(7,minmax(82px,1fr))}}
+@media(max-width:760px){.sidebar{position:static;width:auto;padding:10px 12px}.sidebar nav{flex-direction:row}.sidebar .brand{padding:0 0 8px}.sidebar nav button{white-space:nowrap}.side-foot,.nav-label{display:none}main{margin:0;padding:14px 12px}.tip-grid{grid-template-columns:1fr}.topic-row{gap:7px;flex-wrap:wrap}.row-body{flex-basis:55%}}
