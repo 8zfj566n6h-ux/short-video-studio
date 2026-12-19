@@ -2,7 +2,7 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const out=path.join(__dirname,"_site");
-const files=["index.html","style.css","workbench.css","sheet.css","hosted.css","site-mode.js","bootstrap.js",
+const files=["index.html","style.css","workbench.css","sheet.css","hosted.css","theme.css","theme.js","site-mode.js","bootstrap.js",
   "seed.js","app.js","workflow.js","navigation.js","analysis-schema.js","sheet.js"];
 fs.mkdirSync(out,{recursive:true});
 for(const name of files)fs.copyFileSync(path.join(__dirname,name),path.join(out,name));
