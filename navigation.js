@@ -2,7 +2,9 @@
   "use strict";
   const studio=window.TopicStudio,$=id=>document.getElementById(id);
   const pages=["overview","account","weekly","benchmark","library","scripts","review"];
-  let view="weekly",offset=0,pickDay="",allWeeks=false,platform="";
+  let view="weekly",offset=0,pickDay="",allWeeks=false;
+  let activePlatform=studio.getData().activePlatform||"",platform=activePlatform,editingPlatform="";
+  const platforms=["抖音","小红书","视频号"];
   const node=(tag,cls,txt)=>{
     const n=document.createElement(tag);
     if(cls)n.className=cls;
@@ -124,8 +126,55 @@
       dl.append(node("dt","",k),node("dd","",v||"待补充"));
     });
     $("accountinfo").replaceChildren(dl);
+    const data=studio.getData(),host=$("platformaccounts");
+    host.replaceChildren(...platforms.map(p=>{
+      const account=(data.platformAccounts||[]).find(a=>a.platform===p)||{};
+      const card=node("article","card platform-account");
+      card.append(node("span","tag",data.activePlatform===p?"当前运营":"平台档案"),
+        node("h3","",p+" · "+(account.name||"名称待填写")),
+        node("p","",account.position||"账号定位待补充"));
+      let url;
+      try{const u=new URL(account.url);if(u.protocol==="https:"&&!u.username&&!u.password)url=u.href;}catch(e){}
+      if(url){
+        const link=node("a","","打开账号主页");link.href=url;link.target="_blank";link.rel="noopener noreferrer";card.append(link);
+      }else card.append(node("p","","主页链接待填写"));
+      if(account.notes)card.append(node("p","",account.notes));
+      const actions=node("div","actions");
+      const edit=node("button","","编辑档案");
+      edit.addEventListener("click",()=>openPlatform(p));
+      const select=node("button","",data.activePlatform===p?"当前账号":"设为当前");
+      select.disabled=data.activePlatform===p;
+      select.addEventListener("click",()=>{data.activePlatform=p;studio.save();studio.notice("已切换至"+p);});
+      actions.append(edit,select);card.append(actions);return card;
+    }));
+  }
+  function openPlatform(p){
+    editingPlatform=p;
+    const f=$("platformform"),a=(studio.getData().platformAccounts||[]).find(x=>x.platform===p)||{};
+    f.reset();
+    ["name","url","position","notes"].forEach(k=>{f.elements[k].value=a[k]||"";});
+    $("platformhead").textContent="编辑"+p+"账号";
+    $("platformdialog").showModal();
+  }
+  $("platformform").addEventListener("submit",e=>{
+    e.preventDefault();
+    const f=e.currentTarget.elements,data=studio.getData(),a={platform:editingPlatform};
+    ["name","url","position","notes"].forEach(k=>{a[k]=f[k].value.trim();});
+    if(a.url){
+      try{const u=new URL(a.url);if(u.protocol!=="https:"||u.username||u.password)throw new Error();}
+      catch(e){studio.notice("请填写有效的 HTTPS 主页链接。");return;}
+    }
+    data.platformAccounts=[...(data.platformAccounts||[]).filter(x=>x.platform!==editingPlatform),a];
+    $("platformdialog").close();studio.save();studio.notice("账号档案已保存");
+  });
+  function syncActive(){
+    const next=studio.getData().activePlatform||"";
+    if(next===activePlatform)return;
+    activePlatform=next;platform=next;
+    document.querySelectorAll("[data-platform]").forEach(b=>b.classList.toggle("selected",b.dataset.platform===platform));
   }
   function render(){
+    syncActive();
     if(view==="weekly")renderWeek();
     if(view==="account")renderAccount();
     if(view==="scripts"||view==="review"){
@@ -147,6 +196,7 @@
     document.querySelectorAll("[data-platform]").forEach(x=>x.classList.toggle("selected",x===b));
     renderWeek();
   }));
+  document.querySelectorAll("[data-platform]").forEach(b=>b.classList.toggle("selected",b.dataset.platform===platform));
   $("todaylabel").textContent=new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(new Date());
   document.addEventListener("studio:render",render);
   switchView(location.hash.slice(1)||"weekly");
