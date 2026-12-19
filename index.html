@@ -40,7 +40,7 @@
       <div class="section-head"><h1>账号档案</h1><button id="settings" class="primary">编辑账号设置</button></div>
       <div id="accountinfo" class="panel-box"></div>
       <div class="section-head platform-account-head"><h2>平台账号</h2><button id="addplatform" class="primary">＋ 添加账号</button></div>
-      <p class="hint">添加抖音、小红书或视频号账号，可保存多个账号并切换。采集仅处理可访问的公开资料。</p>
+      <p class="hint">点击「登录抖音」或「登录小红书」前往官方创作中心。登录后复制主页链接，再添加到账号档案。登录不会自动绑定账号。</p>
       <div id="platformaccounts" class="platform-accounts"></div>
       <div class="actions backup-actions"><button data-backup="export">导出备份</button><button data-backup="csv">导出 CSV</button><button data-backup="import">导入备份</button></div>
     </section>
@@ -60,6 +60,7 @@
         <input id="browserurl" type="url" aria-label="官方页面地址" placeholder="粘贴平台官方 HTTPS 链接" required>
         <button type="submit">打开</button>
         <a id="browserexternal" target="_blank" rel="noopener noreferrer">在新标签页打开</a>
+        <a id="browserlogin" target="_blank" rel="noopener noreferrer">官方登录</a>
         <button type="button" id="browseradd">添加到账号档案</button>
       </form>
       <p id="browserstatus" class="hint" role="status"></p>

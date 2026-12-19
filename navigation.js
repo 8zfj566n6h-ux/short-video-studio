@@ -14,6 +14,14 @@
     if(txt!==undefined)n.textContent=txt;
     return n;
   };
+  const officialLogin={"抖音":"https://creator.douyin.com/","小红书":"https://creator.xiaohongshu.com/"};
+  function loginLink(p){
+    if(!officialLogin[p])return null;
+    const a=node("a","platform-login","登录"+p);
+    a.href=officialLogin[p];a.target="_blank";a.rel="noopener noreferrer";
+    a.title="在官方创作中心登录，返回工作台后添加主页链接";
+    return a;
+  }
   const dateKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   function days(){
     const monday=new Date();
@@ -151,6 +159,7 @@
       select.addEventListener("click",()=>{data.activeAccountId=id;data.activePlatform=p;studio.save();studio.notice("已切换至"+p);});
       const collect=node("button","","采集公开资料");
       collect.addEventListener("click",()=>openCollect(id));
+      const login=loginLink(p);if(login)actions.append(login);
       actions.append(edit,select,collect);card.append(actions);
       if(account.collection)card.append(node("p","hook",account.collection));
       return card;
@@ -159,7 +168,9 @@
       const card=node("article","card platform-account");
       card.append(node("h3","",p),node("p","","尚未添加账号"));
       const b=node("button","","＋ 添加"+p+"账号");
-      b.addEventListener("click",()=>openPlatform("",p));card.append(b);cards.push(card);
+      b.addEventListener("click",()=>openPlatform("",p));
+      const actions=node("div","actions"),login=loginLink(p);if(login)actions.append(login);
+      actions.append(b);card.append(actions);cards.push(card);
     });
     host.replaceChildren(...cards);
   }

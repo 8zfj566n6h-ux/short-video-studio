@@ -16,6 +16,7 @@
     }catch(e){$("browserstatus").textContent="请输入所选平台的官方 HTTPS 地址。";return;}
     address=u.href;$("browserurl").value=address;
     $("browserexternal").href=address;
+    $("browserlogin").href=sites[platform].creator;
     $("platformframe").src=address;
     $("platformframe").hidden=false;
     $("browserstatus").textContent="正在请求官方页面。如预览空白或无法登录，请在新标签页打开。";

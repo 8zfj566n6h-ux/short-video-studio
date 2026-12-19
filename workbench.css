@@ -2,6 +2,8 @@
 .platform-account-head{margin-top:18px;margin-bottom:0}
 .platform-accounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 .platform-account a{color:var(--accent,var(--green));overflow-wrap:anywhere}
+.platform-login{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none;font-weight:600}
+.platform-login:hover{background:var(--hover);text-decoration:underline}
 .platform-account button:disabled{cursor:default;opacity:.65}
 @media(max-width:850px){.platform-accounts{grid-template-columns:1fr}}
 .browser-tools,.browser-address{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
