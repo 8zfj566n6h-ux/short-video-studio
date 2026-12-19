@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const studio=window.TopicStudio,$=id=>document.getElementById(id);
-  const pages=["overview","account","weekly","benchmark","library","scripts","review"];
+  const pages=["overview","account","browser","weekly","benchmark","library","scripts","review"];
   let view="weekly",offset=0,pickDay="",allWeeks=false;
   let activePlatform=studio.getData().activePlatform||"",platform=activePlatform,editingId="",collectId="";
   const platforms=["抖音","小红书","视频号"];
@@ -33,6 +33,7 @@
     });
     if(location.hash!=="#"+view)history.replaceState(null,"","#"+view);
     render();
+    document.dispatchEvent(new CustomEvent("studio:view",{detail:view}));
   }
   document.querySelectorAll("[data-view]").forEach(n=>n.addEventListener("click",()=>switchView(n.dataset.view)));
   document.querySelectorAll("[data-backup]").forEach(n=>n.addEventListener("click",()=>$(n.dataset.backup).click()));
@@ -162,17 +163,19 @@
     });
     host.replaceChildren(...cards);
   }
-  function openPlatform(id="",p="抖音"){
+  function openPlatform(id="",p="抖音",url=""){
     editingId=id;
     const f=$("platformform"),a=findAccount(id)||{};
     f.reset();
     f.elements.platform.value=a.platform||p;
     ["name","url","position","notes"].forEach(k=>{f.elements[k].value=a[k]||"";});
+    if(!id&&url)f.elements.url.value=url;
     $("platformhead").textContent=id?"编辑平台账号":"添加平台账号";
     $("removeplatform").hidden=!id;
     $("platformdialog").showModal();
   }
   $("addplatform").addEventListener("click",()=>openPlatform());
+  window.PlatformAccounts={add:(p,url)=>{switchView("account");openPlatform("",p,url);}};
   $("platformform").addEventListener("submit",e=>{
     e.preventDefault();
     const f=e.currentTarget.elements,data=studio.getData(),old=findAccount(editingId)||{};

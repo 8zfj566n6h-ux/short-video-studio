@@ -66,7 +66,7 @@ function createHosted(token){
     res.setHeader("X-Content-Type-Options","nosniff");
     res.setHeader("Referrer-Policy","same-origin");
     res.setHeader("X-Frame-Options","DENY");
-    res.setHeader("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+    res.setHeader("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src https://www.douyin.com https://douyin.com https://creator.douyin.com https://v.douyin.com https://www.xiaohongshu.com https://xiaohongshu.com https://creator.xiaohongshu.com https://xhslink.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
     const pathname=(req.url||"").split("?")[0];
     if(pathname==="/healthz"&&req.method==="GET"){send(res,200,{ok:true});return true;}
     if(req.headers.host!==origin.host){send(res,403,{error:"Host rejected"});return true;}

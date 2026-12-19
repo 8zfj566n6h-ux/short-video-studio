@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="frame-src https://www.douyin.com https://douyin.com https://creator.douyin.com https://v.douyin.com https://www.xiaohongshu.com https://xiaohongshu.com https://creator.xiaohongshu.com https://xhslink.com;">
   <title>内容运营工作台</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
@@ -22,6 +23,7 @@
       <div class="nav-label">工作台</div>
       <button data-view="overview">◫　总览</button>
       <button data-view="account">◎　账号档案</button>
+      <button data-view="browser">▣　平台浏览</button>
       <div class="nav-label">内容运营</div>
       <button data-view="weekly" class="active">▦　每周选题</button>
       <button data-view="benchmark">◇　对标拆解</button>
@@ -41,6 +43,29 @@
       <p class="hint">添加抖音、小红书或视频号账号，可保存多个账号并切换。采集仅处理可访问的公开资料。</p>
       <div id="platformaccounts" class="platform-accounts"></div>
       <div class="actions backup-actions"><button data-backup="export">导出备份</button><button data-backup="csv">导出 CSV</button><button data-backup="import">导入备份</button></div>
+    </section>
+    <section class="page-panel" data-page="browser" hidden>
+      <div class="section-head"><h1>平台浏览</h1></div>
+      <p class="hint">在工作台预览官方页面。平台可能禁止内嵌登录；遇到空白或登录失败，请点击「在新标签页打开」完成登录。登录状态由平台和浏览器管理。</p>
+      <div class="browser-tools">
+        <div class="segmented" aria-label="浏览平台">
+          <button type="button" data-browser-platform="抖音">抖音</button>
+          <button type="button" data-browser-platform="小红书">小红书</button>
+        </div>
+        <button type="button" id="browserhome">平台首页</button>
+        <button type="button" id="browsercreator">创作中心</button>
+        <button type="button" id="browserstop">关闭预览</button>
+      </div>
+      <form id="browserform" class="browser-address">
+        <input id="browserurl" type="url" aria-label="官方页面地址" placeholder="粘贴平台官方 HTTPS 链接" required>
+        <button type="submit">打开</button>
+        <a id="browserexternal" target="_blank" rel="noopener noreferrer">在新标签页打开</a>
+        <button type="button" id="browseradd">添加到账号档案</button>
+      </form>
+      <p id="browserstatus" class="hint" role="status"></p>
+      <iframe id="platformframe" title="平台官方页面预览" referrerpolicy="no-referrer"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+      <p class="hint">工作台无法读取平台标签页的登录状态或当前页面地址。请从平台复制主页链接，再添加到账号档案。</p>
     </section>
     <section class="page-panel" data-page="weekly">
       <div class="weekly-head">

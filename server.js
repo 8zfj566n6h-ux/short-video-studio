@@ -208,7 +208,7 @@ async function transcribe(req){
   if(!response.ok)throw Object.assign(new Error("转写接口返回 HTTP "+response.status),{status:502});
   return (await response.json()).text||"";
 }
-const assets=new Set(["index.html","style.css","workbench.css","sheet.css","hosted.css","theme.css","theme.js","seed.js","app.js","workflow.js","navigation.js","analysis-schema.js","sheet.js","bootstrap.js","site-mode.js"]);
+const assets=new Set(["index.html","style.css","workbench.css","sheet.css","hosted.css","theme.css","theme.js","seed.js","app.js","workflow.js","navigation.js","platform-browser.js","analysis-schema.js","sheet.js","bootstrap.js","site-mode.js"]);
 const server=http.createServer(async(req,res)=>{
   try{
     if(hosted&&await hosted.handle(req,res,read,send))return;

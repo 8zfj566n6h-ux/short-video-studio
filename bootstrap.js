@@ -64,7 +64,7 @@
       }else if(info&&info.mode!=="local")throw new Error();
     }
     if(!window.STUDIO_INLINE_SITE)
-      for(const src of ["seed.js","app.js","workflow.js","navigation.js","analysis-schema.js","sheet.js"])await load(src);
+      for(const src of ["seed.js","app.js","workflow.js","navigation.js","platform-browser.js","analysis-schema.js","sheet.js"])await load(src);
     if(window.STUDIO_STATIC_SITE){
       const bar=document.createElement("div");bar.className="sync-bar";
       const label=document.createElement("span");label.textContent="网页工作区 · 数据保存在当前浏览器";

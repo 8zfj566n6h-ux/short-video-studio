@@ -4,6 +4,11 @@
 .platform-account a{color:var(--accent,var(--green));overflow-wrap:anywhere}
 .platform-account button:disabled{cursor:default;opacity:.65}
 @media(max-width:850px){.platform-accounts{grid-template-columns:1fr}}
+.browser-tools,.browser-address{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.browser-address input{flex:1 1 240px}
+.browser-address a{color:var(--accent,var(--green));padding:5px}
+#platformframe{display:block;width:100%;height:70vh;min-height:380px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff)}
+#platformframe[hidden]{display:none}
 :root{--ink:#302e2b;--muted:#77716a;--line:#ded9d1;--paper:#f2f0ec;--green:#36332e;--dark:#292622;--white:#fff;--lime:#e8ded0}
 body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;line-height:1.5;background:var(--paper);color:var(--ink)}
 button,input,select,textarea{font-size:14px}
