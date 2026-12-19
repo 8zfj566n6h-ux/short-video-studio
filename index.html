@@ -4,14 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>我的短视频选题库</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="workbench.css">
   <link rel="stylesheet" href="sheet.css">
   <link rel="stylesheet" href="hosted.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <aside class="sidebar">
     <div class="brand"><span class="logo">选</span><div><strong>新媒体工作台</strong><small>我的创作空间</small></div></div>
+    <div class="theme-switch" role="group" aria-label="界面主题">
+      <button type="button" data-theme-choice="light" aria-pressed="true">☀ 白天</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">☾ 夜间</button>
+    </div>
     <nav id="navigation" aria-label="工作台导航">
       <div class="nav-label">工作台</div>
       <button data-view="overview">◫　总览</button>
