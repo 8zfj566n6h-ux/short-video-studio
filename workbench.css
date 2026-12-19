@@ -1,4 +1,9 @@
 /* 紧凑工作台：导航、周排期与列表 */
+.platform-account-head{margin-top:18px;margin-bottom:0}
+.platform-accounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.platform-account a{color:var(--accent,var(--green));overflow-wrap:anywhere}
+.platform-account button:disabled{cursor:default;opacity:.65}
+@media(max-width:850px){.platform-accounts{grid-template-columns:1fr}}
 :root{--ink:#302e2b;--muted:#77716a;--line:#ded9d1;--paper:#f2f0ec;--green:#36332e;--dark:#292622;--white:#fff;--lime:#e8ded0}
 body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:14px;line-height:1.5;background:var(--paper);color:var(--ink)}
 button,input,select,textarea{font-size:14px}
